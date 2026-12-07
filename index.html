@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <meta
+      name="description"
+      content="拾光 AI 笔记：把链接、图片、Word、PPT 和零散想法自动整理成清晰、可检索的知识库。"
+    />
+    <title>拾光 · AI 智能笔记</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3-1.4 4.1a5 5 0 0 1-3.1 3.1L3 11.6l4.5 1.5a5 5 0 0 1 3.1 3.1L12 20l1.4-3.8a5 5 0 0 1 3.1-3.1l4.5-1.5-4.5-1.4a5 5 0 0 1-3.1-3.1L12 3Z" />
+        <path d="m19 3 .5 1.5L21 5l-1.5.5L19 7l-.5-1.5L17 5l1.5-.5L19 3Z" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" />
+      </symbol>
+      <symbol id="i-notes" viewBox="0 0 24 24">
+        <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+        <path d="M8 8h8M8 12h8M8 16h5" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" />
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24">
+        <path d="m20.6 13.6-7 7a2 2 0 0 1-2.8 0l-7.4-7.4a2 2 0 0 1-.6-1.4V5a2 2 0 0 1 2-2h6.8a2 2 0 0 1 1.4.6l7.6 7.2a2 2 0 0 1 0 2.8Z" />
+        <circle cx="8" cy="8" r="1" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V3m0 0L7 8m5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1" />
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 2h8l5 5v15H6V2Z" />
+        <path d="M14 2v6h5M9 13h6M9 17h6" />
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path d="M6 2h8l5 5v15H6V2Z" />
+        <path d="M14 2v6h5M9 12h6M9 16h6M9 8h2" />
+      </symbol>
+      <symbol id="i-presentation" viewBox="0 0 24 24">
+        <path d="M3 3h18v13H3V3ZM12 16v5M8 21h8M8 7h8M8 11h5" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <circle cx="9" cy="10" r="2" />
+        <path d="m21 15-4-4L7 20" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="m10 13.9 4-4a4 4 0 0 1 5.7 5.7l-2.5 2.5a4 4 0 0 1-5.7 0M14 10.1l-4 4a4 4 0 0 1-5.7-5.7l2.5-2.5a4 4 0 0 1 5.7 0" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5m0 0L6 11m6-6 6 6" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13" />
+        <circle cx="3.5" cy="6" r=".5" />
+        <circle cx="3.5" cy="12" r=".5" />
+        <circle cx="3.5" cy="18" r=".5" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16l-6 7.5V20l-4 1v-8.5L4 5Z" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" />
+      </symbol>
+      <symbol id="i-bold" viewBox="0 0 24 24">
+        <path d="M7 4h6a4 4 0 0 1 0 8H7V4Zm0 8h7a4 4 0 0 1 0 8H7v-8Z" />
+      </symbol>
+      <symbol id="i-italic" viewBox="0 0 24 24">
+        <path d="M10 4h8M6 20h8M15 4 9 20" />
+      </symbol>
+      <symbol id="i-list-ul" viewBox="0 0 24 24">
+        <path d="M9 6h12M9 12h12M9 18h12" />
+        <circle cx="4" cy="6" r="1" />
+        <circle cx="4" cy="12" r="1" />
+        <circle cx="4" cy="18" r="1" />
+      </symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24">
+        <path d="M10 11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v8a5 5 0 0 1-5 5M21 11h-5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v8a5 5 0 0 1-5 5" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+        <path d="M22 2 11 13" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
+      </symbol>
+      <symbol id="i-folder-plus" viewBox="0 0 24 24">
+        <path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z" />
+        <path d="M12 11v6M9 14h6" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 8h.01" />
+      </symbol>
+      <symbol id="i-command" viewBox="0 0 24 24">
+        <path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6Z" />
+      </symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="brand-word">
+            <strong>拾光</strong>
+            <span>AI NOTES</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary new-note-btn" data-action="new-note">
+          <svg class="icon"><use href="#i-plus"></use></svg>
+          新建笔记
+          <span class="shortcut">N</span>
+        </button>
+
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-item active" data-view="dashboard">
+            <svg class="icon"><use href="#i-home"></use></svg>
+            <span>工作台</span>
+          </button>
+          <button class="nav-item" data-view="notes">
+            <svg class="icon"><use href="#i-notes"></use></svg>
+            <span>全部笔记</span>
+            <span class="nav-count" id="allNotesCount">0</span>
+          </button>
+          <button class="nav-item" data-view="favorites">
+            <svg class="icon"><use href="#i-star"></use></svg>
+            <span>我的收藏</span>
+          </button>
+          <button class="nav-item" data-view="recent">
+            <svg class="icon"><use href="#i-clock"></use></svg>
+            <span>最近浏览</span>
+          </button>
+          <button class="nav-item" data-view="sources">
+            <svg class="icon"><use href="#i-link"></use></svg>
+            <span>来源库</span>
+          </button>
+          <button class="nav-item" data-view="trash">
+            <svg class="icon"><use href="#i-trash"></use></svg>
+            <span>废纸篓</span>
+          </button>
+        </nav>
+
+        <div class="nav-section">
+          <div class="nav-section-head">
+            <span>知识分区</span>
+            <button class="icon-btn mini" data-action="new-tag" title="新建分区">
+              <svg class="icon"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+          <div class="tag-nav" id="tagNav"></div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="storage-card">
+            <div class="storage-top">
+              <div class="storage-icon">
+                <svg class="icon"><use href="#i-folder"></use></svg>
+              </div>
+              <div>
+                <strong>个人空间</strong>
+                <span id="storageText">0 条笔记</span>
+              </div>
+              <svg class="icon storage-chevron"><use href="#i-chevron-right"></use></svg>
+            </div>
+            <div class="storage-track"><span id="storageBar"></span></div>
+            <small>所有内容保存在当前浏览器</small>
+          </div>
+
+          <button class="profile-row" data-action="profile">
+            <span class="avatar">同</span>
+            <span class="profile-copy">
+              <strong>同学</strong>
+              <small>保持好奇，持续记录</small>
+            </span>
+            <svg class="icon"><use href="#i-more"></use></svg>
+          </button>
+        </div>
+      </aside>
+
+      <button class="mobile-scrim" id="mobileScrim" aria-label="关闭导航"></button>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn mobile-menu" data-action="toggle-sidebar" aria-label="打开导航">
+            <svg class="icon"><use href="#i-menu"></use></svg>
+          </button>
+          <div class="topbar-title">
+            <span id="pageEyebrow">工作台</span>
+            <strong id="pageTitle">早上好，同学</strong>
+          </div>
+          <div class="topbar-actions">
+            <button class="search-trigger" data-action="focus-search">
+              <svg class="icon"><use href="#i-search"></use></svg>
+              <span>搜索笔记、标签或来源</span>
+              <kbd>⌘ K</kbd>
+            </button>
+            <button class="btn btn-ghost import-top-btn" data-action="open-import">
+              <svg class="icon"><use href="#i-upload"></use></svg>
+              导入资料
+            </button>
+            <button class="icon-btn notification-btn" data-action="notifications" aria-label="通知">
+              <svg class="icon"><use href="#i-sun"></use></svg>
+              <span></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="view-wrap" id="appView"></div>
+      </main>
+    </div>
+
+    <aside class="ai-drawer" id="aiDrawer" aria-hidden="true">
+      <div class="ai-drawer-head">
+        <div class="ai-title">
+          <span class="ai-orb">
+            <svg class="icon"><use href="#i-sparkles"></use></svg>
+          </span>
+          <div>
+            <strong>拾光助手</strong>
+            <span><i></i> 就绪，帮你思考</span>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="close-ai" aria-label="关闭 AI 助手">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="ai-chat" id="aiChat"></div>
+      <div class="ai-suggestions" id="aiSuggestions">
+        <button data-ai-prompt="帮我总结当前笔记">总结当前笔记</button>
+        <button data-ai-prompt="提取关键观点和行动项">提取关键观点</button>
+        <button data-ai-prompt="把这些内容整理成大纲">整理成大纲</button>
+      </div>
+      <form class="ai-input-wrap" id="aiForm">
+        <textarea id="aiInput" rows="1" placeholder="问点关于你的笔记…"></textarea>
+        <button type="submit" class="ai-send" aria-label="发送">
+          <svg class="icon"><use href="#i-arrow-up"></use></svg>
+        </button>
+      </form>
+      <p class="ai-footnote">内容仅在你的设备上处理 · 本地智能归纳</p>
+    </aside>
+
+    <div class="dialog-backdrop" id="importDialog" aria-hidden="true">
+      <div class="dialog import-dialog" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-eyebrow">内容入口</span>
+            <h2 id="importTitle">导入你的资料</h2>
+            <p>链接、图片、Word、PPT 或随手粘贴，一次整理成可用笔记。</p>
+          </div>
+          <button class="icon-btn" data-action="close-import" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="import-tabs" role="tablist">
+          <button class="import-tab active" data-import-tab="file" role="tab">
+            <svg class="icon"><use href="#i-upload"></use></svg>
+            上传文件
+          </button>
+          <button class="import-tab" data-import-tab="link" role="tab">
+            <svg class="icon"><use href="#i-link"></use></svg>
+            保存链接
+          </button>
+          <button class="import-tab" data-import-tab="text" role="tab">
+            <svg class="icon"><use href="#i-file-text"></use></svg>
+            粘贴文字
+          </button>
+        </div>
+
+        <div class="import-panel active" id="importPanelFile">
+          <label class="dropzone" id="dropzone">
+            <input
+              type="file"
+              id="fileInput"
+              accept=".docx,.pptx,.txt,.md,.pdf,.png,.jpg,.jpeg,.webp"
+              multiple
+            />
+            <span class="dropzone-graphic">
+              <svg class="icon"><use href="#i-sparkles"></use></svg>
+              <span class="drop-file one"><svg class="icon"><use href="#i-file"></use></svg></span>
+              <span class="drop-file two"><svg class="icon"><use href="#i-presentation"></use></svg></span>
+              <span class="drop-file three"><svg class="icon"><use href="#i-image"></use></svg></span>
+            </span>
+            <strong>把资料拖到这里</strong>
+            <span>或点击选择文件</span>
+            <small>支持 DOCX、PPTX、PDF、图片、TXT、Markdown</small>
+          </label>
+          <div class="selected-files" id="selectedFiles"></div>
+        </div>
+
+        <div class="import-panel" id="importPanelLink">
+          <label class="field-label" for="linkInput">网页链接</label>
+          <div class="url-field">
+            <svg class="icon"><use href="#i-link"></use></svg>
+            <input id="linkInput" type="url" placeholder="粘贴网页、文章或视频链接…" />
+          </div>
+          <div class="import-tip">
+            <svg class="icon"><use href="#i-info"></use></svg>
+            拾光会读取公开网页内容并提炼标题、摘要和关键观点；登录页或受限制页面可能只能保存链接。
+          </div>
+          <div class="sample-links">
+            <span>快速体验</span>
+            <button type="button" data-sample-link="https://www.nngroup.com/articles/ai-design-tools/">
+              AI 与设计
+            </button>
+            <button type="button" data-sample-link="https://www.microsoft.com/en-us/worklab/work-trend-index">
+              未来工作
+            </button>
+          </div>
+        </div>
+
+        <div class="import-panel" id="importPanelText">
+          <label class="field-label" for="textImportTitle">笔记标题</label>
+          <input
+            class="text-input"
+            id="textImportTitle"
+            type="text"
+            placeholder="给这段内容起个标题（可选）"
+          />
+          <label class="field-label" for="textInput">内容</label>
+          <textarea
+            class="large-textarea"
+            id="textInput"
+            placeholder="会议记录、灵感片段、文章摘录都可以放在这里…"
+          ></textarea>
+        </div>
+
+        <div class="dialog-actions">
+          <span class="privacy-note">
+            <svg class="icon"><use href="#i-check-circle"></use></svg>
+            本地处理，内容不会被公开
+          </span>
+          <div>
+            <button class="btn btn-ghost" data-action="close-import">取消</button>
+            <button class="btn btn-primary" data-action="run-import" id="runImportBtn">
+              <svg class="icon"><use href="#i-sparkles"></use></svg>
+              开始智能整理
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-backdrop" id="newNoteDialog" aria-hidden="true">
+      <div class="dialog new-note-dialog" role="dialog" aria-modal="true" aria-labelledby="newNoteTitle">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-eyebrow">开始记录</span>
+            <h2 id="newNoteTitle">新建笔记</h2>
+            <p>从一个清晰的问题或想法开始。</p>
+          </div>
+          <button class="icon-btn" data-action="close-new-note" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+        <label class="field-label" for="newNoteTitleInput">标题</label>
+        <input
+          class="text-input"
+          id="newNoteTitleInput"
+          type="text"
+          placeholder="这则笔记想记录什么？"
+          autocomplete="off"
+        />
+        <span class="field-label">从一个模板开始（可选）</span>
+        <div class="template-grid">
+          <button data-template="blank">
+            <span class="template-icon"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+            <strong>空白笔记</strong>
+            <small>自由书写，不受结构限制</small>
+          </button>
+          <button data-template="meeting">
+            <span class="template-icon tint-blue"><svg class="icon"><use href="#i-notes"></use></svg></span>
+            <strong>会议纪要</strong>
+            <small>议题、结论与行动项</small>
+          </button>
+          <button data-template="reading">
+            <span class="template-icon tint-orange"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <strong>阅读笔记</strong>
+            <small>观点、金句与启发</small>
+          </button>
+          <button data-template="idea">
+            <span class="template-icon tint-violet"><svg class="icon"><use href="#i-zap"></use></svg></span>
+            <strong>灵感速记</strong>
+            <small>快速捕捉稍纵即逝的想法</small>
+          </button>
+        </div>
+        <div class="dialog-actions">
+          <span></span>
+          <div>
+            <button class="btn btn-ghost" data-action="close-new-note">取消</button>
+            <button class="btn btn-primary" data-action="create-note">创建笔记</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-backdrop" id="tagDialog" aria-hidden="true">
+      <div class="dialog compact-dialog" role="dialog" aria-modal="true" aria-labelledby="tagTitle">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-eyebrow">知识分区</span>
+            <h2 id="tagTitle">新建分区</h2>
+          </div>
+          <button class="icon-btn" data-action="close-tag" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+        <label class="field-label" for="tagNameInput">分区名称</label>
+        <input class="text-input" id="tagNameInput" type="text" placeholder="例如：产品研究" />
+        <div class="dialog-actions">
+          <span></span>
+          <div>
+            <button class="btn btn-ghost" data-action="close-tag">取消</button>
+            <button class="btn btn-primary" data-action="create-tag">创建分区</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-layer" id="searchLayer" aria-hidden="true">
+      <div class="command-box" role="dialog" aria-modal="true" aria-label="全局搜索">
+        <div class="command-input">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input id="globalSearchInput" type="search" placeholder="搜索笔记、标签、来源…" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="command-results" id="commandResults"></div>
+        <div class="command-footer">
+          <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+          <span><kbd>↵</kbd> 打开</span>
+          <span>全库搜索</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="processing-overlay" id="processingOverlay" aria-hidden="true">
+      <div class="processing-card">
+        <span class="processing-orb">
+          <svg class="icon"><use href="#i-sparkles"></use></svg>
+        </span>
+        <h3 id="processingTitle">正在理解资料</h3>
+        <p id="processingText">提取内容并梳理结构…</p>
+        <div class="processing-steps">
+          <span class="done" id="step1">读取内容</span>
+          <span id="step2">识别要点</span>
+          <span id="step3">生成笔记</span>
+        </div>
+        <div class="processing-track"><span id="processingBar"></span></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <template id="confirmTemplate">
+      <div class="dialog-backdrop confirm-layer" aria-hidden="true">
+        <div class="dialog compact-dialog" role="dialog" aria-modal="true">
+          <span class="confirm-icon"><svg class="icon"><use href="#i-trash"></use></svg></span>
+          <h2 class="confirm-title">移到废纸篓？</h2>
+          <p class="confirm-copy">笔记会保留在废纸篓中，你可以随时恢复。</p>
+          <div class="dialog-actions">
+            <span></span>
+            <div>
+              <button class="btn btn-ghost" data-confirm="cancel">取消</button>
+              <button class="btn btn-danger" data-confirm="ok">移到废纸篓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
